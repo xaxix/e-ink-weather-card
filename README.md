@@ -1,18 +1,22 @@
 # E-Ink Wetter-Karte für Home Assistant
 
+[![HACS](https://github.com/xaxix/e-ink-weather-card/actions/workflows/hacs.yml/badge.svg)](https://github.com/xaxix/e-ink-weather-card/actions/workflows/hacs.yml)
+[![Lint](https://github.com/xaxix/e-ink-weather-card/actions/workflows/lint.yml/badge.svg)](https://github.com/xaxix/e-ink-weather-card/actions/workflows/lint.yml)
+[![CodeFactor](https://www.codefactor.io/repository/github/xaxix/e-ink-weather-card/badge)](https://www.codefactor.io/repository/github/xaxix/e-ink-weather-card)
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
+[![Release](https://img.shields.io/github/v/release/xaxix/e-ink-weather-card)](https://github.com/xaxix/e-ink-weather-card/releases)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.8%2B-41BDF5?logo=home-assistant&logoColor=white)](https://www.home-assistant.io)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/dark_logo.svg">
+    <img src="assets/logo.svg" alt="E-Ink Wetter-Karte" width="400">
+  </picture>
+</p>
+
 Eine kontrastreiche Schwarz-Weiß-Wetterkarte für Lovelace, gebaut für E-Ink-Displays wie TRMNL oder Inkplate. Das Layout entspricht dem Wetterbereich eines Inkplate-10-Displays mit ESPHome:
 
-```
-            [Uhrzeit]            (optional)
-         großes Wetter-Icon
-        🌡  1,8 °C
-────────────────────────────────
- ▲  2 °C   ☁   Heute
- ▼  1 °C   🌧   0,0 mm
-────────────────────────────────
- ▲  5 °C   ☁   Morgen
- ▼  0 °C   🌧   0,0 mm
-```
+<p align="center"><img src="assets/card-preview.png" alt="Kartenvorschau: großes Wetter-Icon (Mond hinter Wolke), darunter Thermometer mit 2,0 °C; Block Heute mit Höchst- und Tiefsttemperatur 2 °C, Wetter-Icon und 0,0 mm Niederschlag; Block Morgen mit 5 °C und 0 °C, Wetter-Icon und 0,0 mm" width="420"></p>
 
 - Reines Schwarz-Weiß, keine Schatten, keine Farben
 - Werte aus eigenen Sensoren oder automatisch aus der Tagesvorhersage einer `weather.*`-Entität

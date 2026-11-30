@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 256" width="820" height="256">
+  <g>
+  <!-- e-ink panel -->
+  <rect x="18" y="18" width="220" height="220" rx="26" fill="#1C1C1C" stroke="#F2F2F2" stroke-width="12"/>
+  <!-- moon behind the cloud -->
+  <mask id="moon">
+    <rect width="256" height="256" fill="#000"/>
+    <circle cx="170" cy="74" r="38" fill="#fff"/>
+    <circle cx="150" cy="56" r="34" fill="#000"/>
+  </mask>
+  <rect width="256" height="256" fill="#F2F2F2" mask="url(#moon)"/>
+  <!-- cloud -->
+  <path d="M74 140 H164 A24 24 0 0 0 164 92 A36 36 0 0 0 96 100 A20 20 0 0 0 74 140 Z"
+        fill="#1C1C1C" stroke="#F2F2F2" stroke-width="11" stroke-linejoin="round"/>
+  <!-- divider -->
+  <line x1="44" y1="164" x2="212" y2="164" stroke="#F2F2F2" stroke-width="6" stroke-linecap="round"/>
+  <!-- thermometer -->
+  <rect x="62" y="178" width="12" height="28" rx="6" fill="#F2F2F2"/>
+  <circle cx="68" cy="208" r="11" fill="#F2F2F2"/>
+  <!-- temperature -->
+  <text x="148" y="216" text-anchor="middle" font-family="DejaVu Sans, Roboto, Arial, sans-serif" font-size="40" fill="#F2F2F2">2,0 °C</text>
+  </g>
+  <text x="282" y="118" font-family="DejaVu Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="68" fill="#F2F2F2">E-Ink Wetter</text>
+  <text x="282" y="192" font-family="DejaVu Sans, Roboto, Arial, sans-serif" font-weight="400" font-size="68" fill="#9E9E9E">Karte</text>
+</svg>
