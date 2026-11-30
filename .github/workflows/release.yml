@@ -1,0 +1,86 @@
+name: Release
+
+# Creates a DRAFT release after every check passed; the maintainer publishes it.
+# Start: "Run workflow" on main with the version (also via API). The tag is created when the
+# draft is published (target = the checked commit). No tag trigger: publishing creates the tag,
+# which would otherwise start a second run that fails with "release exists".
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release (X.Y.Z, must match the header of eink-weather-card.js)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify version, branch and changelog
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Determine tag
+        id: tag
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          test "$GITHUB_REF" = "refs/heads/main" || { echo "::error::Run the release on main"; exit 1; }
+          echo "$INPUT_VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::Version must be X.Y.Z"; exit 1; }
+          echo "tag=v$INPUT_VERSION" >> "$GITHUB_OUTPUT"
+      - name: Tag matches card version
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          version=$(sed -n 's/^ \* Version \([0-9.]*\)$/\1/p' eink-weather-card.js | head -1)
+          test "v$version" = "$TAG" || { echo "::error::$TAG != card version $version"; exit 1; }
+      - name: Commit is on main
+        run: |
+          git fetch -q origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::Commit is not on main"; exit 1; }
+      - name: Release and tag must be new
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "::error::Release $TAG exists"; exit 1; fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+            echo "::error::Tag $TAG exists"; exit 1
+          fi
+      - name: Release notes from CHANGELOG
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: python3 .github/scripts/release_notes.py "${TAG#v}" > notes.md && cat notes.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: notes
+          path: notes.md
+
+  lint:
+    uses: ./.github/workflows/lint.yml
+  hacs:
+    uses: ./.github/workflows/hacs.yml
+
+  release:
+    name: Create draft release
+    needs: [verify, lint, hacs]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: notes
+      - name: Create draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.verify.outputs.tag }}
+        run: |
+          gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md
+          echo "Draft: $(gh release view "$TAG" --json url --jq .url)" >> "$GITHUB_STEP_SUMMARY"

@@ -9,6 +9,8 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/xaxix/e-ink-weather-card/main/assets/logo.svg" alt="E-Ink Wetter-Karte" width="400"></p>
 
+[Änderungen je Version (CHANGELOG)](https://github.com/xaxix/e-ink-weather-card/blob/main/CHANGELOG.md)
+
 Eine kontrastreiche Schwarz-Weiß-Wetterkarte für Lovelace, gebaut für E-Ink-Displays wie TRMNL oder Inkplate. Das Layout entspricht dem Wetterbereich eines Inkplate-10-Displays mit ESPHome:
 
 <p align="center"><img src="https://raw.githubusercontent.com/xaxix/e-ink-weather-card/main/assets/card-preview.png" alt="Kartenvorschau: großes Wetter-Icon (Mond hinter Wolke), darunter Thermometer mit 2,0 °C; Block Heute mit Höchst- und Tiefsttemperatur 2 °C, Wetter-Icon und 0,0 mm Niederschlag; Block Morgen mit 5 °C und 0 °C, Wetter-Icon und 0,0 mm" width="420"></p>

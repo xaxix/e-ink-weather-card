@@ -2,11 +2,12 @@ name: HACS
 
 on:
   push:
-    branches: ["**"]
+    branches: ["**"]  # tags run these checks through release.yml
   pull_request:
   schedule:
     - cron: "29 4 * * *"
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
