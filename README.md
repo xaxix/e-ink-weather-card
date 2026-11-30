@@ -7,16 +7,11 @@
 [![Release](https://img.shields.io/github/v/release/xaxix/e-ink-weather-card)](https://github.com/xaxix/e-ink-weather-card/releases)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.8%2B-41BDF5?logo=home-assistant&logoColor=white)](https://www.home-assistant.io)
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/dark_logo.svg">
-    <img src="assets/logo.svg" alt="E-Ink Wetter-Karte" width="400">
-  </picture>
-</p>
+<p align="center"><img src="https://raw.githubusercontent.com/xaxix/e-ink-weather-card/main/assets/logo.svg" alt="E-Ink Wetter-Karte" width="400"></p>
 
 Eine kontrastreiche Schwarz-Weiß-Wetterkarte für Lovelace, gebaut für E-Ink-Displays wie TRMNL oder Inkplate. Das Layout entspricht dem Wetterbereich eines Inkplate-10-Displays mit ESPHome:
 
-<p align="center"><img src="assets/card-preview.png" alt="Kartenvorschau: großes Wetter-Icon (Mond hinter Wolke), darunter Thermometer mit 2,0 °C; Block Heute mit Höchst- und Tiefsttemperatur 2 °C, Wetter-Icon und 0,0 mm Niederschlag; Block Morgen mit 5 °C und 0 °C, Wetter-Icon und 0,0 mm" width="420"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/xaxix/e-ink-weather-card/main/assets/card-preview.png" alt="Kartenvorschau: großes Wetter-Icon (Mond hinter Wolke), darunter Thermometer mit 2,0 °C; Block Heute mit Höchst- und Tiefsttemperatur 2 °C, Wetter-Icon und 0,0 mm Niederschlag; Block Morgen mit 5 °C und 0 °C, Wetter-Icon und 0,0 mm" width="420"></p>
 
 - Reines Schwarz-Weiß, keine Schatten, keine Farben
 - Werte aus eigenen Sensoren oder automatisch aus der Tagesvorhersage einer `weather.*`-Entität
@@ -35,7 +30,7 @@ Eine kontrastreiche Schwarz-Weiß-Wetterkarte für Lovelace, gebaut für E-Ink-D
 
 1. `eink-weather-card.js` nach `/config/www/eink-weather-card.js` kopieren
 2. Unter **Einstellungen → Dashboards → Ressourcen** hinzufügen:
-   - URL: `/local/eink-weather-card.js?v=2.1.0`
+   - URL: `/local/eink-weather-card.js?v=2.1.1`
    - Typ: JavaScript-Modul
 3. Browser hart neu laden (Strg/Cmd + Umschalt + R)
 

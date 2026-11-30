@@ -45,7 +45,9 @@ def icon(dark=False):
 
 def logo(dark=False):
     c = colors(dark)
+    # Paper background keeps the logo readable on dark pages (e.g. HACS in dark mode)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 256" width="820" height="256">
+  <rect width="820" height="256" rx="28" fill="{c['paper']}"/>
   <g>{body(dark)}
   </g>
   <text x="282" y="118" font-family="{FONT}" font-weight="700" font-size="68" fill="{c['ink']}">E-Ink Wetter</text>

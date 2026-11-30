@@ -1,6 +1,6 @@
 /*
  * eink-weather-card – Schwarz-Weiß-Wetterkarte im Stil des Inkplate-10-Displays
- * Version 2.1.0
+ * Version 2.1.1
  *
  * Alle Optionen sind im visuellen Karten-Editor einstellbar.
  *

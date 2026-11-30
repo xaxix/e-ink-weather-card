@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 256" width="820" height="256">
+  <rect width="820" height="256" rx="28" fill="#1C1C1C"/>
   <g>
   <!-- e-ink panel -->
   <rect x="18" y="18" width="220" height="220" rx="26" fill="#1C1C1C" stroke="#F2F2F2" stroke-width="12"/>
