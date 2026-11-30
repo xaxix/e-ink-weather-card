@@ -1,6 +1,6 @@
 /*
  * eink-weather-card – Schwarz-Weiß-Wetterkarte im Stil des Inkplate-10-Displays
- * Version 2.1.1
+ * Version 2.2.0
  *
  * Alle Optionen sind im visuellen Karten-Editor einstellbar.
  *
@@ -19,7 +19,7 @@
  *   today:    { max, min, precipitation, condition }   (Sensoren; sonst Tagesvorhersage)
  *   tomorrow: { max, min, precipitation, condition }
  *   show_clock / show_icon / show_temperature / show_today / show_tomorrow
- *   label_today: Heute / label_tomorrow: Morgen
+ *   label_today / label_tomorrow   (leer = je nach Sprache: Heute/Morgen, Today/Tomorrow)
  *   temperature_decimals: 1
  *   scale: 1                     (multipliziert alle Größen und Abstände)
  *   Schriftgrößen (px): clock_size, icon_size, temp_size, temp_icon_size,
@@ -60,8 +60,6 @@ const DEFAULTS = {
   show_temperature: true,
   show_today: true,
   show_tomorrow: true,
-  label_today: "Heute",
-  label_tomorrow: "Morgen",
   temperature_decimals: 1,
   scale: 1,
   // Schriftgrößen (px)
@@ -114,7 +112,15 @@ const LABELS = {
   line_width: "Stärke der Trennlinien",
 };
 
+// Texts on the card by Home Assistant language; unknown languages fall back to English
+const TEXTS = {
+  de: { today: "Heute", tomorrow: "Morgen", not_found: "Entität {entity} nicht gefunden" },
+  en: { today: "Today", tomorrow: "Tomorrow", not_found: "Entity {entity} not found" },
+};
+
 const HELPERS = {
+  label_today: "Leer lassen für automatische Sprache (Heute / Today)",
+  label_tomorrow: "Leer lassen für automatische Sprache (Morgen / Tomorrow)",
   temperature_entity: "Leer lassen, um die Temperatur der Wetter-Entität zu verwenden",
   today: "Leere Felder werden aus der Tagesvorhersage gefüllt",
   tomorrow: "Leere Felder werden aus der Tagesvorhersage gefüllt",
@@ -257,6 +263,7 @@ class EinkWeatherCard extends HTMLElement {
     this._hass = hass;
     if (first) this._resubscribe();
     const key =
+      this._lang() +
       this._watched()
         .map((e) => (hass.states[e] ? hass.states[e].last_updated : "-"))
         .join("|") + (this._config.show_clock ? this._clockText() : "");
@@ -367,7 +374,28 @@ class EinkWeatherCard extends HTMLElement {
 
   _fmt(v, digits) {
     if (v === null || v === undefined || isNaN(v)) return "–";
-    return Number(v).toLocaleString("de-DE", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    return Number(v).toLocaleString(this._numberLocale(), { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  }
+
+  // Language of the Home Assistant user profile, e.g. "de" or "en"
+  _lang() {
+    const lang = this._hass?.locale?.language || this._hass?.language || "en";
+    return String(lang).split("-")[0].toLowerCase();
+  }
+
+  _t(key) {
+    return (TEXTS[this._lang()] || TEXTS.en)[key];
+  }
+
+  // Number format from the user profile (decimal comma or point); falls back to the language
+  _numberLocale() {
+    const fmt = this._hass?.locale?.number_format;
+    if (fmt === "comma_decimal") return "en-US";
+    if (fmt === "decimal_comma") return "de-DE";
+    if (fmt === "space_comma") return "fr-FR";
+    if (fmt === "none") return "en-US";
+    if (fmt === "system") return undefined;
+    return this._hass?.locale?.language || this._hass?.language || "en";
   }
 
   _clockText() {
@@ -408,7 +436,7 @@ class EinkWeatherCard extends HTMLElement {
     const c = this._config;
     const st = this._hass?.states[c.entity];
     if (!st) {
-      this.shadowRoot.innerHTML = `<ha-card><div class="err">Entität ${this._esc(c.entity)} nicht gefunden</div></ha-card>`;
+      this.shadowRoot.innerHTML = `<ha-card><div class="err">${this._esc(this._t("not_found").replace("{entity}", c.entity))}</div></ha-card>`;
       return;
     }
     const nowIcon = this._icon(st.state, this._isNight());
@@ -465,8 +493,8 @@ class EinkWeatherCard extends HTMLElement {
                </div>`
             : ""
         }
-        ${c.show_today ? this._block(c.label_today, this._day("today", 0)) : ""}
-        ${c.show_tomorrow ? this._block(c.label_tomorrow, this._day("tomorrow", 1)) : ""}
+        ${c.show_today ? this._block(c.label_today || this._t("today"), this._day("today", 0)) : ""}
+        ${c.show_tomorrow ? this._block(c.label_tomorrow || this._t("tomorrow"), this._day("tomorrow", 1)) : ""}
       </ha-card>`;
   }
 }

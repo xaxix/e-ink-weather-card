@@ -18,6 +18,7 @@ Eine kontrastreiche Schwarz-Weiß-Wetterkarte für Lovelace, gebaut für E-Ink-D
 - Reines Schwarz-Weiß, keine Schatten, keine Farben
 - Werte aus eigenen Sensoren oder automatisch aus der Tagesvorhersage einer `weather.*`-Entität
 - Nacht-Icons über `sun.sun`
+- Deutsch und Englisch: Beschriftungen und Zahlenformat folgen der Sprache und dem Zahlenformat im Home-Assistant-Profil
 - Alle Optionen, Schriftgrößen und Abstände im visuellen Editor einstellbar
 
 ## Installation
@@ -32,7 +33,7 @@ Eine kontrastreiche Schwarz-Weiß-Wetterkarte für Lovelace, gebaut für E-Ink-D
 
 1. `eink-weather-card.js` nach `/config/www/eink-weather-card.js` kopieren
 2. Unter **Einstellungen → Dashboards → Ressourcen** hinzufügen:
-   - URL: `/local/eink-weather-card.js?v=2.1.1`
+   - URL: `/local/eink-weather-card.js?v=2.2.0`
    - Typ: JavaScript-Modul
 3. Browser hart neu laden (Strg/Cmd + Umschalt + R)
 
@@ -86,7 +87,7 @@ Leere oder nicht verfügbare Sensoren werden automatisch aus der Vorhersage erse
 | `show_icon` | Großes Wetter-Icon | `true` |
 | `show_temperature` | Außentemperatur | `true` |
 | `show_today` / `show_tomorrow` | Blöcke Heute / Morgen | `true` |
-| `label_today` / `label_tomorrow` | Beschriftungen | `Heute` / `Morgen` |
+| `label_today` / `label_tomorrow` | Eigene Beschriftungen; leer lassen für die Sprache aus dem Profil | `Heute` / `Morgen` (Deutsch), sonst `Today` / `Tomorrow` |
 | `temperature_decimals` | Nachkommastellen der Außentemperatur (0–2) | `1` |
 | `scale` | Faktor für alle Größen und Abstände | `1` |
 
