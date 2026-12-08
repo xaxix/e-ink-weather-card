@@ -17,6 +17,8 @@ Eine kontrastreiche Schwarz-Weiß-Wetterkarte für Lovelace, gebaut für E-Ink-D
 
 - Reines Schwarz-Weiß, keine Schatten, keine Farben
 - Werte aus eigenen Sensoren oder automatisch aus der Tagesvorhersage einer `weather.*`-Entität
+- Drei Layouts: klassisch untereinander, kompakt wie ein kleines Bad-Display, breit mit Heute/Morgen neben dem Wetter-Icon
+- Optional: Uhrzeit, Datum und eine Zeile mit Innentemperatur und Luftfeuchte – jedes Element einzeln an- und abschaltbar
 - Nacht-Icons über `sun.sun`
 - Deutsch und Englisch: Beschriftungen und Zahlenformat folgen der Sprache und dem Zahlenformat im Home-Assistant-Profil
 - Alle Optionen, Schriftgrößen und Abstände im visuellen Editor einstellbar
@@ -33,9 +35,39 @@ Eine kontrastreiche Schwarz-Weiß-Wetterkarte für Lovelace, gebaut für E-Ink-D
 
 1. `eink-weather-card.js` nach `/config/www/eink-weather-card.js` kopieren
 2. Unter **Einstellungen → Dashboards → Ressourcen** hinzufügen:
-   - URL: `/local/eink-weather-card.js?v=2.2.0`
+   - URL: `/local/eink-weather-card.js?v=2.3.0`
    - Typ: JavaScript-Modul
 3. Browser hart neu laden (Strg/Cmd + Umschalt + R)
+
+## Layouts
+
+Das Layout wählst du im Editor unter **Anzeige → Layout** (`layout`). Alle Elemente lassen sich in jedem Layout einzeln an- und abschalten.
+
+| Layout | Aufbau |
+|---|---|
+| `classic` (Standard) | Alles untereinander: Uhrzeit, großes Icon, Außentemperatur, Heute, Morgen (Bild oben) |
+| `compact` | Icon und Außentemperatur nebeneinander, darunter Heute und Morgen, Zeile „Innen“, unten Uhrzeit und Datum – passt auf kleine Hochkant-Displays |
+| `wide` | Icon und Außentemperatur links, Heute und Morgen rechts daneben – nutzt breite Spalten ohne leeren Rand |
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/xaxix/e-ink-weather-card/main/assets/layout-compact.png" alt="Layout kompakt: oben Wolken-Icon und 2 °C nebeneinander, darunter Heute 3/1 °C mit 0,0 mm und Morgen 9/3 °C mit 4,1 mm, dann Innen 23 °C und 38 % Luftfeuchte, unten groß 16:12 und Dienstag 08.12.2026" width="300">
+  <img src="https://raw.githubusercontent.com/xaxix/e-ink-weather-card/main/assets/layout-wide.png" alt="Layout breit: links großes Wolken-Icon mit 2,0 °C, rechts daneben durch eine Linie getrennt die Blöcke Heute und Morgen, darunter Innen 23,2 °C und 38 % Luftfeuchte" width="520">
+</p>
+
+Beispiel wie im Bild links:
+
+```yaml
+type: custom:eink-weather-card
+entity: weather.forecast_home
+layout: compact
+show_clock: true
+show_date: true
+show_indoor: true
+indoor_temperature_entity: sensor.bad_temperatur
+indoor_humidity_entity: sensor.bad_luftfeuchte
+temperature_decimals: 0
+icon_size: 100
+```
 
 ## Konfiguration
 
@@ -75,6 +107,8 @@ block_font_size: 28
 | `temperature_entity` | Sensor für die Außentemperatur | Temperatur der Wetter-Entität |
 | `today.max` / `.min` / `.precipitation` / `.condition` | Sensoren für heute | Tagesvorhersage, Tag 0 |
 | `tomorrow.max` / `.min` / `.precipitation` / `.condition` | Sensoren für morgen | Tagesvorhersage, Tag 1 |
+| `indoor_temperature_entity` | Sensor für die Innentemperatur (Zeile „Innen“) | – |
+| `indoor_humidity_entity` | Sensor für die Luftfeuchte innen (Zeile „Innen“) | – |
 | `icon_map` | Eigene Icons je Wetterlage, z. B. `partlycloudy: mdi:weather-partly-cloudy` | – |
 
 Leere oder nicht verfügbare Sensoren werden automatisch aus der Vorhersage ersetzt.
@@ -83,12 +117,15 @@ Leere oder nicht verfügbare Sensoren werden automatisch aus der Vorhersage erse
 
 | Option | Beschreibung | Standard |
 |---|---|---|
-| `show_clock` | Große Uhrzeit oben | `false` |
+| `layout` | `classic`, `compact` oder `wide` (siehe [Layouts](#layouts)) | `classic` |
+| `show_clock` | Große Uhrzeit (oben, im Layout `compact` unten) | `false` |
+| `show_date` | Wochentag und Datum unter der Uhrzeit, in der Sprache des Profils | `false` |
 | `show_icon` | Großes Wetter-Icon | `true` |
 | `show_temperature` | Außentemperatur | `true` |
 | `show_today` / `show_tomorrow` | Blöcke Heute / Morgen | `true` |
+| `show_indoor` | Zeile „Innen“ mit Innentemperatur und Luftfeuchte; erscheint, sobald mindestens einer der beiden Sensoren eingetragen ist | `false` |
 | `label_today` / `label_tomorrow` | Eigene Beschriftungen; leer lassen für die Sprache aus dem Profil | `Heute` / `Morgen` (Deutsch), sonst `Today` / `Tomorrow` |
-| `temperature_decimals` | Nachkommastellen der Außentemperatur (0–2) | `1` |
+| `temperature_decimals` | Nachkommastellen der Außen- und Innentemperatur (0–2) | `1` |
 | `scale` | Faktor für alle Größen und Abstände | `1` |
 
 ### Schriftgrößen (px)
@@ -96,11 +133,13 @@ Leere oder nicht verfügbare Sensoren werden automatisch aus der Vorhersage erse
 | Option | Element | Standard |
 |---|---|---|
 | `clock_size` | Uhrzeit | `104` |
+| `date_size` | Datum | `28` |
 | `icon_size` | Großes Wetter-Icon | `160` |
 | `temp_size` | Außentemperatur | `54` |
 | `temp_icon_size` | Thermometer-Icon | `56` |
 | `block_font_size` | Text Heute/Morgen | `28` |
 | `block_icon_size` | Icons Heute/Morgen | `30` |
+| `indoor_size` | Zeile „Innen“ (Text und Icons) | `40` |
 
 ### Abstände (px)
 

@@ -2,6 +2,18 @@
 
 Alle wichtigen Änderungen je Version. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/).
 
+## [2.3.0] – 2026-12-08
+
+### Neu
+- **Layouts** (`layout`): neben dem bisherigen Aufbau (`classic`, Standard) gibt es
+  - `compact` – Icon und Außentemperatur nebeneinander, Uhrzeit und Datum unten, wie ein kleines Bad-Display,
+  - `wide` – Heute und Morgen rechts neben Icon und Außentemperatur.
+- **Datum** (`show_date`): Wochentag und Datum, z. B. „Dienstag 08.12.2026“.
+- **Zeile „Innen“** (`show_indoor`) mit Innentemperatur und Luftfeuchte aus eigenen Sensoren.
+- Schriftgrößen `date_size` und `indoor_size`.
+
+Alle neuen Elemente sind standardmäßig aus; bestehende Karten sehen unverändert aus.
+
 ## [2.2.0] – 2026-11-30
 
 ### Neu
