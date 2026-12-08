@@ -11,6 +11,7 @@ Alle wichtigen Änderungen je Version. Format angelehnt an [Keep a Changelog](ht
 - **Datum** (`show_date`): Wochentag und Datum, z. B. „Dienstag 08.12.2026“.
 - **Zeile „Innen“** (`show_indoor`) mit Innentemperatur und Luftfeuchte aus eigenen Sensoren.
 - Schriftgrößen `date_size` und `indoor_size`.
+- Im Layout `compact` passen die Standardgrößen zu einem 300 × 400 px großen E-Paper-Display; eigene Werte gehen vor.
 
 Alle neuen Elemente sind standardmäßig aus; bestehende Karten sehen unverändert aus.
 

@@ -91,6 +91,22 @@ const DEFAULTS = {
   line_width: 2,
 };
 
+// Sizes of the compact layout, taken from a 300 x 400 px e-paper display (ESPHome);
+// they replace DEFAULTS when layout is compact, values set in the config still win
+const LAYOUT_DEFAULTS = {
+  compact: {
+    icon_size: 70,
+    temp_size: 40,
+    temp_icon_size: 35,
+    block_font_size: 25,
+    block_icon_size: 25,
+    value_width: 85,
+    clock_size: 110,
+    date_size: 25,
+    indoor_size: 40,
+  },
+};
+
 const LABELS = {
   entity: "Wetter-Entität",
   temperature_entity: "Außentemperatur-Sensor",
@@ -146,6 +162,13 @@ const HELPERS = {
   today: "Leere Felder werden aus der Tagesvorhersage gefüllt",
   tomorrow: "Leere Felder werden aus der Tagesvorhersage gefüllt",
   scale: "Multipliziert alle Schriftgrößen und Abstände",
+};
+
+// "Standard: 160 (kompakt: 70)"
+const defaultHelper = (name) => {
+  if (!(name in DEFAULTS) || typeof DEFAULTS[name] !== "number") return undefined;
+  const compact = LAYOUT_DEFAULTS.compact[name];
+  return `Standard: ${DEFAULTS[name]}` + (compact !== undefined ? ` (kompakt: ${compact})` : "");
 };
 
 const px = (name, max, step = 1) => ({
@@ -296,8 +319,7 @@ class EinkWeatherCard extends HTMLElement {
         },
       ],
       computeLabel: (s) => LABELS[s.name] ?? undefined,
-      computeHelper: (s) =>
-        HELPERS[s.name] ?? (s.name in DEFAULTS && typeof DEFAULTS[s.name] === "number" ? `Standard: ${DEFAULTS[s.name]}` : undefined),
+      computeHelper: (s) => HELPERS[s.name] ?? defaultHelper(s.name),
     };
   }
 
@@ -305,7 +327,7 @@ class EinkWeatherCard extends HTMLElement {
     if (!config.entity || !config.entity.startsWith("weather.")) {
       throw new Error("Bitte eine weather.* Entität angeben");
     }
-    this._config = { ...DEFAULTS, today: {}, tomorrow: {}, ...config };
+    this._config = { ...DEFAULTS, ...(LAYOUT_DEFAULTS[config.layout] || {}), today: {}, tomorrow: {}, ...config };
     this._lastKey = null;
     this._resubscribe();
     this._syncTimer();

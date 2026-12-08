@@ -46,11 +46,11 @@ Das Layout wählst du im Editor unter **Anzeige → Layout** (`layout`). Alle El
 | Layout | Aufbau |
 |---|---|
 | `classic` (Standard) | Alles untereinander: Uhrzeit, großes Icon, Außentemperatur, Heute, Morgen (Bild oben) |
-| `compact` | Icon und Außentemperatur nebeneinander, darunter Heute und Morgen, Zeile „Innen“, unten Uhrzeit und Datum – passt auf kleine Hochkant-Displays |
+| `compact` | Icon und Außentemperatur nebeneinander, darunter Heute und Morgen, Zeile „Innen“, unten Uhrzeit und Datum. Die Schriftgrößen sind auf ein 300 × 400 px großes E-Paper-Display abgestimmt (Spalte „kompakt“ unter [Schriftgrößen](#schriftgrößen-px)); eigene Werte gehen vor |
 | `wide` | Icon und Außentemperatur links, Heute und Morgen rechts daneben – nutzt breite Spalten ohne leeren Rand |
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/xaxix/e-ink-weather-card/main/assets/layout-compact.png" alt="Layout kompakt: oben Wolken-Icon und 2 °C nebeneinander, darunter Heute 3/1 °C mit 0,0 mm und Morgen 9/3 °C mit 4,1 mm, dann Innen 23 °C und 38 % Luftfeuchte, unten groß 16:12 und Dienstag 08.12.2026" width="300">
+  <img src="https://raw.githubusercontent.com/xaxix/e-ink-weather-card/main/assets/layout-compact.png" alt="Layout kompakt: oben Wolken-Icon und 2 °C nebeneinander, darunter Heute 3/1 °C mit 0,0 mm und Morgen 9/3 °C mit 4,1 mm, dann Innen 23 °C und 38 % Luftfeuchte, unten groß 16:12 und Dienstag 08.12.2026" width="240">
   <img src="https://raw.githubusercontent.com/xaxix/e-ink-weather-card/main/assets/layout-wide.png" alt="Layout breit: links großes Wolken-Icon mit 2,0 °C, rechts daneben durch eine Linie getrennt die Blöcke Heute und Morgen, darunter Innen 23,2 °C und 38 % Luftfeuchte" width="520">
 </p>
 
@@ -66,7 +66,6 @@ show_indoor: true
 indoor_temperature_entity: sensor.bad_temperatur
 indoor_humidity_entity: sensor.bad_luftfeuchte
 temperature_decimals: 0
-icon_size: 100
 ```
 
 ## Konfiguration
@@ -130,16 +129,16 @@ Leere oder nicht verfügbare Sensoren werden automatisch aus der Vorhersage erse
 
 ### Schriftgrößen (px)
 
-| Option | Element | Standard |
-|---|---|---|
-| `clock_size` | Uhrzeit | `104` |
-| `date_size` | Datum | `28` |
-| `icon_size` | Großes Wetter-Icon | `160` |
-| `temp_size` | Außentemperatur | `54` |
-| `temp_icon_size` | Thermometer-Icon | `56` |
-| `block_font_size` | Text Heute/Morgen | `28` |
-| `block_icon_size` | Icons Heute/Morgen | `30` |
-| `indoor_size` | Zeile „Innen“ (Text und Icons) | `40` |
+| Option | Element | Standard | kompakt |
+|---|---|---|---|
+| `clock_size` | Uhrzeit | `104` | `110` |
+| `date_size` | Datum | `28` | `25` |
+| `icon_size` | Großes Wetter-Icon | `160` | `70` |
+| `temp_size` | Außentemperatur | `54` | `40` |
+| `temp_icon_size` | Thermometer-Icon | `56` | `35` |
+| `block_font_size` | Text Heute/Morgen | `28` | `25` |
+| `block_icon_size` | Icons Heute/Morgen | `30` | `25` |
+| `indoor_size` | Zeile „Innen“ (Text und Icons) | `40` | `40` |
 
 ### Abstände (px)
 
@@ -150,7 +149,7 @@ Leere oder nicht verfügbare Sensoren werden automatisch aus der Vorhersage erse
 | `block_padding` | Innenabstand der Blöcke (oben/unten) | `10` |
 | `row_gap` | Zeilenabstand in den Blöcken | `4` |
 | `column_gap` | Spaltenabstand in den Blöcken | `10` |
-| `value_width` | Breite der Temperaturspalte | `100` |
+| `value_width` | Breite der Temperaturspalte (kompakt: `85`) | `100` |
 | `line_width` | Stärke der Trennlinien | `2` |
 
 ## Lizenz
